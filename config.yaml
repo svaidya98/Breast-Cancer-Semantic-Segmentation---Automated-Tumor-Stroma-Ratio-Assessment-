@@ -1,0 +1,28 @@
+# conf/config.yaml
+
+project_name: 'BCSS_TSR_Scoring'
+
+# 1. Hyperparameters
+train:
+  batch_size: 4       # Number of images processed at once
+  learning_rate: 1e-4  # Speed of learning (0.0001)
+  epochs: 15           # Number of times to show the whole dataset to the model
+  num_workers: 2       # CPU threads for data loading (set to 0 if on Windows and getting errors)
+
+# 2. Data Settings
+data:
+  root_dir: 'data'           
+  input_size: [512, 512]     # [Height, Width]
+  num_classes: 5  
+  fraction: 0.1           
+
+# 3. Model Settings
+model:
+  architecture: 'Custom'
+  backbone: 'resnet34'
+  weights: 'imagenet'        # Use pre-trained weights for better start
+
+# 4. Output Settings
+output:
+  save_dir: 'outputs'
+  model_name: 'best_tsr_model.pth'
